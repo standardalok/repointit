@@ -189,17 +189,27 @@ header{
     margin:0px 0px 0px 5px;
     overflow-y:auto;
 }
+
+#box_2::-webkit-scrollbar{width:5px;background:transparent;border-radius:5px;transform:0.4s}
+#box_2::-webkit-scrollbar-track{background:transparent;border-radius:5px}
+
+#box_2:hover::-webkit-scrollbar-thumb{background:rgb(51, 47, 47);border-radius:5px}
+#box_2::-webkit-scrollbar-thumb{background:transparent;border-radius:5px;height:1px}
+
+
+
+
 #box_1:hover{
-    background-color:rgb(60, 231, 8);
+    background-color:transparent;
 }
 #box_2:hover{
-    background-color:rgb(26, 89, 172);
+    background-color:transparent;
 }
 #box_3:hover{
-    background-color:rgb(235, 34, 77);
+    background-color:transparent;
 }
 #box_4:hover{
-    background-color:rgb(247, 183, 7);
+    background-color:transparent;
 }
 
 #box_3{
@@ -236,16 +246,34 @@ header{
 
 #artist_section_2{
     height:76%;
-    /* margin:0px 0px 0px 0px;  */
     border-radius:5px;
     background-color:rgb(44, 43, 42);
     border:2px solid black;
     border-radius:5px;
     overflow-y: auto;  
-    scrollbar-width:thin;
-    scrollbar-color:rgb(44, 43, 42);
-    /* scrollbar-base-color: rgb(44, 43, 42); */
 }
+
+#artist_section_2:hover{
+    background-color:rgb(44, 43, 42);
+}
+
+#artist_section_2::-webkit-scrollbar{width:5px;border-radius:45px;background:transparent}
+#artist_section_2::-webkit-scrollbar-track{border-radius:15px;background:transparent}
+
+
+#artist_section_2::-webkit-scrollbar-thumb{width:5px;
+    border-radius:5px;
+    background:transparent
+}
+#artist_section_2:hover::-webkit-scrollbar-thumb{width:5px;
+    border-radius:10px;
+    background:rgba(15, 94, 196, 0.747)
+}
+
+
+
+
+
 
 #artist_section_1_a{
     display:flex;
@@ -674,7 +702,7 @@ hr{
 #main_section_11{
     display:flex;
     margin:50px ;
-    justify-content:space-between;
+    justify-content:space-between; 
 }
 
 a{

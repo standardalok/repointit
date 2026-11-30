@@ -19,7 +19,7 @@ let song_Arr=[
     {title:"song6",cover:"/full_stack_developer/projects/spotify clone/10_Neon_Candy.jpg",song:"audio1.mp3"},
     {title:"song6",cover:"/full_stack_developer/projects/spotify clone/20_Pastel_Haze.jpg",song:"audio1.mp3"},
 ]
-
+ 
 let card_image=document.querySelectorAll(".Daily_mix_content_image img")
 
 song_Arr.forEach(function(item,index){
