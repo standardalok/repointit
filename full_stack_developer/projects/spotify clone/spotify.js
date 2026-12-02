@@ -30,17 +30,4 @@ song_Arr.forEach(function(item,index){
 
 const Audio_samp=new Audio( );
 
-function getGreeting() {
-  const hour = new Date().getHours(); // 0 to 23
-
-  if (hour < 12) {
-    return "Good morning";
-  } else if (hour < 18) {
-    return "Good afternoon";
-  } else {
-    return "Good evening";
-  }
-}
-
-document.getElementById("greeting").textContent = getGreeting();
 
