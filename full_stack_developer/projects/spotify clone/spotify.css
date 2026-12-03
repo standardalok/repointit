@@ -709,3 +709,15 @@ a{
     text-decoration:none;
     color:white;
 }
+
+.Daily_mix_content_message_2{
+    height:30%;
+    width:100%;
+    background-color:transparent;
+    color:rgb(160, 148, 148);
+    font-family:"Figtree", "Circular Std", Helvetica, Arial, sans-serif;
+    display:flex;
+    font-size:smaller;
+    margin:2px 0px 0px 10px;
+    font-weight:bold;
+}
