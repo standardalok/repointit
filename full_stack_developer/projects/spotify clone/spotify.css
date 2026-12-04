@@ -232,8 +232,9 @@ header{
     border:2px solid black;
     margin:2px 0px 0px 0px;
     display:flex;
-    justify-content:space-evenly;
-    align-items:center;
+    /* justify-content:space-evenly; */
+    /* align-items:center; */
+    /* overflow:hidden; */
 }
 
 #artist_section_1{
@@ -720,4 +721,51 @@ a{
     font-size:smaller;
     margin:2px 0px 0px 10px;
     font-weight:bold;
+}
+
+#current_song_name{
+    width:35%;
+    display:flex;
+}
+
+#current_song_name_1{
+    width:50%;
+    display:flex;
+    justify-content:center;
+}
+
+#current_song_name_1 img{
+    width:50%;
+    height:90%;
+    margin:5px 0px 0px 0px;
+}
+
+#current_song_name_2{
+    width:50%;
+}
+
+#Current_song_name_real{
+    height:50%;
+    display:flex;
+    align-items:end;
+}
+
+#Current_singer_name_real{
+    height:50%;
+}
+
+#play_next_previous{
+    width:35%;
+    background-color:blue;
+}
+
+#spotify_advance_icons{
+    width:30%;
+    background-color:yellow;
+}
+
+.current_song_class{
+    font-weight:bold;
+    font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    font-size:medium;
 }
