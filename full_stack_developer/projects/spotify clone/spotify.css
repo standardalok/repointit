@@ -762,10 +762,15 @@ a{
 #spotify_advance_icons{
     width:30%;
     background-color:yellow;
+    color:black;
 }
 
 .current_song_class{
     font-weight:bold;
     font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
     font-size:medium;
+}
+
+.ganja_lover_2{
+    visibility:hidden;
 }

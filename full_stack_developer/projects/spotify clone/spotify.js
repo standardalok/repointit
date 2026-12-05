@@ -20,17 +20,14 @@ let song_Arr=[
     {title:"song17",cover:"/full_stack_developer/projects/spotify clone/20_Pastel_Haze.jpg",song:"songs/audio17.mp3",singer:"singer_17"},
 ]
 
-// let songs_Arrs=["songs/songs/audio1.mp3","songs/songs/audio2.mp3","songs/songs/audio3.mp3","songs/songs/audio4.mp3",
-//                "songs/songs/audio5.mp3","songs/songs/audio6.mp3","songs/songs/audio7.mp3","songs/songs/audio8.mp3",
-//                "songs/songs/audio9.mp3","songs/songs/audio10.mp3","songs/songs/audio11.mp3","songs/songs/audio12.mp3",
-//                "songs/songs/audio13.mp3","songs/songs/audio14.mp3","songs/songs/audio15.mp3","songs/songs/audio16.mp3",
-//                "songs/songs/audio17.mp3"];
+
  
-let card_image=document.querySelectorAll(".Daily_mix_content_image img")
-let singer_name=document.querySelectorAll(".Daily_mix_content_message")
-let curr_song_img=document.querySelector("#current_song_name_1 img")
-let cur_song_name=document.querySelector("#Current_song_name_real")
+let card_image=document.querySelectorAll(".Daily_mix_content_image img");
+let singer_name=document.querySelectorAll(".Daily_mix_content_message");
+let curr_song_img=document.querySelector("#current_song_name_1 img");
+let cur_song_name=document.querySelector("#Current_song_name_real");
 let curr_singer=document.querySelector("#Current_singer_name_real");
+let ganja_lover_button=document.querySelectorAll(".Daily_mix_content_image button")
 
 song_Arr.forEach(function(item,index){
     card_image[index].src=item.cover;
@@ -50,11 +47,11 @@ let select_song=function(index){
     curr_song_img.src=song_Arr[index+2].cover;
     cur_song_name.textContent=song_Arr[index+2].title;
     curr_singer.textContent=song_Arr[index+2].singer;
-
 };
 
-let select_song_img=function(){
-
+let toggle_play_pause=function(index,nxt){
+    ganja_lover_button[index].classList.add("ganja_lover_2");  
+    ganja_lover_button[nxt].classList.remove("ganja_lover_2")
 }
 
 
