@@ -1,1 +1,1 @@
-33360
+    // friend int sum(A,B); 
