@@ -774,3 +774,12 @@ a{
 .ganja_lover_2{
     visibility:hidden;
 }
+
+.Daily_mix_content.playing{
+    background-color:rgb(40, 40, 40);
+    outline:2px solid rgb(4, 228, 4);
+}
+
+.Daily_mix_content.playing .Daily_mix_content_message{
+    color:rgb(4, 228, 4);
+}
