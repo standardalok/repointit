@@ -54,13 +54,4 @@ let toggle_play_pause=function(index,nxt){
     ganja_lover_button[nxt].classList.remove("ganja_lover_2")
 }
 
-let song_cards=document.querySelectorAll(".Daily_mix_content[data-id]");
-
-let highlight_song=function(index){
-    song_cards.forEach(function(card){
-        card.classList.remove("playing");      // un-highlight every card
-    });
-    song_cards[index-1].classList.add("playing");  // highlight the clicked one
-};
-
 
