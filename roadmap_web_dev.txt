@@ -15,7 +15,6 @@ Learn component-based UI engineering before introducing server rendering.
 React Core: JSX, props, state (useState), side effects (useEffect), conditional rendering, and controlled forms.
 
 Routing & Styling: Client-side routing (React Router) and utility-first styling with Tailwind CSS.
-
 Data Fetching: Handling loading, error, and empty states cleanly when calling external REST APIs.
 
 Milestone Project: Build a multi-page frontend app (such as an e-commerce storefront or movie/music explorer) with search, filtering, and cart/favorites state.
