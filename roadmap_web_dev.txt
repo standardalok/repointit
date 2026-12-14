@@ -54,4 +54,4 @@ Production Hosting: Deploy Next.js apps on Vercel, standalone Node APIs on Rende
 
 Engineering Polish: Clean README files with architecture diagrams, live demo links, environment setup instructions, and basic error logging.
 
-Portfolio Selection: Showcase 3 strong, live projects rather than 10 unfinished tutorials—one static/responsive client site, one MERN/REST API app, and one full-stack Next.js app.
+Portfolio Selection: Showcase 3 strong, live projects rather than 10 unfinished tutorials—one static/responsive client site, one MERN/REST API app, and one full-stack Next.js app
