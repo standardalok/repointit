@@ -50,8 +50,8 @@ Milestone Project: Build a full-stack SaaS MVP or booking platform with authenti
 Phase 5: Deployment & Portfolio Readiness (Weeks 18–20)
 Turn your projects into proof of work that stands out for internships, jobs, or freelance clients.
 
-Production Hosting: Deploy Next.js apps on Vercel, standalone Node APIs on Render or Railway, and managed databases on Neon/Supabase (PostgreSQL) or MongoDB Atlas.
+Production Hosting: Deploy Next.js apps on Vercel, standalone Node APIs on Render or Railway, and managed databases on Neon/Supabase (PostgreSQL) or MongoDB Atlas
 
 Engineering Polish: Clean README files with architecture diagrams, live demo links, environment setup instructions, and basic error logging.
 
-Portfolio Selection: Showcase 3 strong, live projects rather than 10 unfinished tutorials—one static/responsive client site, one MERN/REST API app, and one full-stack Next.js app
+Portfolio Selection: Showcase 3 strong, live projects rather than 10 unfinished tutorials—one static/responsive client site, one MERN/REST API app, and one full-stack Next.js app.
