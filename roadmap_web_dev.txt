@@ -41,7 +41,7 @@ App Router Architecture: File-based routing, layouts, loading UI, and error boun
 
 Rendering Strategies: Server Components vs. Client Components, Static Site Generation (SSG), Server-Side Rendering (SSR), and caching/revalidation.
 
-Full-Stack Next.js: Route Handlers, Server Actions for form mutations, middleware, and type-safe database access using Prisma or Drizzle ORM (plus basic TypeScript).
+Full-Stack Next.js: Route Handlers, Server Actions for form mutations, middleware, and type-safe database access using Prisma or Drizzle ORM (plus basic TypeScript)
 
 SEO & Performance: Dynamic metadata, image optimization (next/image), and Core Web Vitals.
 
