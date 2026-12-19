@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>TaskBoard – Kanban Task Manager</title>
+<meta name="claude:search" content="TaskBoard is a Kanban task manager. Add tasks with priority, due date and tags, drag them between To Do, In Progress and Done columns, search and filter, and see progress stats. Data is saved in the browser. Looks like a Trello-style board with light and dark themes.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1f4;--panel:#fff;--col:#e3e8ee;--ink:#1b2430;--mute:#5d6b7a;--line:#d2dae3;--accent:#1f6f5c;--hi:#c2410c;--md:#a16207;--lo:#2563eb;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10161d;--panel:#1a232d;--col:#151d26;--ink:#e8edf2;--mute:#93a1b0;--line:#2a3643;--accent:#4cc3a4;--hi:#fb923c;--md:#facc15;--lo:#60a5fa;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10161d;--panel:#1a232d;--col:#151d26;--ink:#e8edf2;--mute:#93a1b0;--line:#2a3643;--accent:#4cc3a4;--hi:#fb923c;--md:#facc15;--lo:#60a5fa;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.5 Figtree,system-ui,sans-serif}
+h1,h2{font-family:'Bricolage Grotesque',Figtree,sans-serif;margin:0}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:20px 24px 8px}
+h1{font-size:28px;letter-spacing:-.02em}
+.sub{color:var(--mute);font-size:14px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;padding:8px 24px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 14px;min-width:96px}
+.stat b{display:block;font:700 20px 'Bricolage Grotesque',sans-serif}
+.stat span{color:var(--mute);font-size:13px}
+.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:4px 24px 0}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.tools{display:flex;flex-wrap:wrap;gap:8px;padding:16px 24px}
+input,select,textarea,button{font:inherit;color:var(--ink)}
+input,select,textarea{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:8px 10px}
+button{cursor:pointer;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:8px 14px}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#search{flex:1;min-width:160px}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:0 24px 32px}
+.col{background:var(--col);border-radius:10px;padding:12px;min-height:240px}
+.col.over{outline:2px dashed var(--accent)}
+.col h2{font-size:16px;display:flex;justify-content:space-between;margin-bottom:10px}
+.count{color:var(--mute);font-family:Figtree}
+.card{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--lo);border-radius:6px;padding:10px 12px;margin-bottom:8px;cursor:grab}
+.card.high{border-left-color:var(--hi)}.card.medium{border-left-color:var(--md)}
+.card.dragging{opacity:.4}
+.card h3{margin:0 0 4px;font-size:15px;font-weight:600;overflow-wrap:anywhere}
+.card p{margin:0 0 6px;color:var(--mute);font-size:13px;overflow-wrap:anywhere}
+.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;color:var(--mute)}
+.tag{background:var(--col);border-radius:10px;padding:1px 8px}
+.late{color:var(--hi);font-weight:600}
+.acts{margin-left:auto;display:flex;gap:4px}
+.acts button{padding:2px 8px;font-size:12px}
+.empty{color:var(--mute);font-size:13px;text-align:center;padding:20px 8px}
+dialog{border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);width:min(420px,92vw);padding:20px}
+dialog::backdrop{background:rgba(0,0,0,.45)}
+dialog label{display:block;margin:10px 0 4px;font-weight:500;font-size:14px}
+dialog input,dialog select,dialog textarea{width:100%}
+.row{display:flex;gap:10px}.row>div{flex:1}
+.foot{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+@media(max-width:760px){.board{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>TaskBoard</h1><div class="sub">Plan work, drag tasks across columns, finish on time.</div></div>
+  <div><button id="theme">Switch theme</button> <button id="reset">Load sample tasks</button></div>
+</header>
+<div class="stats" id="stats"></div>
+<div class="bar"><i id="prog"></i></div>
+<div class="tools">
+  <input id="search" type="search" placeholder="Search title, details or tag" aria-label="Search tasks">
+  <select id="fprio" aria-label="Filter by priority"><option value="">All priorities</option><option>high</option><option>medium</option><option>low</option></select>
+  <select id="sort" aria-label="Sort"><option value="new">Newest first</option><option value="due">Due date</option><option value="prio">Priority</option></select>
+  <button class="primary" id="add">Add task</button>
+</div>
+<main class="board" id="board"></main>
+
+<dialog id="dlg">
+  <form method="dialog" id="form">
+    <h2 id="dtitle">New task</h2>
+    <label for="t">Title</label><input id="t" required maxlength="80">
+    <label for="d">Details</label><textarea id="d" rows="3" maxlength="300"></textarea>
+    <div class="row">
+      <div><label for="p">Priority</label><select id="p"><option>low</option><option selected>medium</option><option>high</option></select></div>
+      <div><label for="due">Due date</label><input id="due" type="date"></div>
+    </div>
+    <label for="g">Tags (comma separated)</label><input id="g" placeholder="frontend, bug">
+    <div class="foot"><button type="button" id="cancel">Cancel</button><button class="primary" id="save" type="submit">Save task</button></div>
+  </form>
+</dialog>
+
+<script>
+(function(){
+const COLS=[{id:'todo',name:'To Do'},{id:'doing',name:'In Progress'},{id:'done',name:'Done'}];
+const KEY='taskboard.v1';
+let tasks=[],editId=null;
+const $=s=>document.querySelector(s);
+const day=n=>{const x=new Date();x.setDate(x.getDate()+n);return x.toISOString().slice(0,10)};
+function sample(){return[
+ {id:1,title:'Design landing page',desc:'Wireframe and responsive layout',prio:'high',due:day(2),tags:['ui'],col:'doing',at:1},
+ {id:2,title:'Write REST API',desc:'Users and auth endpoints',prio:'high',due:day(5),tags:['backend','python'],col:'todo',at:2},
+ {id:3,title:'Fix login bug',desc:'Token not refreshing on expiry',prio:'medium',due:day(-1),tags:['bug'],col:'todo',at:3},
+ {id:4,title:'Set up GitHub repo',desc:'README, license, CI',prio:'low',due:'',tags:['devops'],col:'done',at:4}]}
+function load(){try{const r=localStorage.getItem(KEY);tasks=r?JSON.parse(r):sample()}catch(e){tasks=sample()}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(tasks))}catch(e){}}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rank={high:0,medium:1,low:2};
+function visible(){
+  const q=$('#search').value.trim().toLowerCase(),p=$('#fprio').value,s=$('#sort').value;
+  let r=tasks.filter(t=>(!p||t.prio===p)&&(!q||(t.title+' '+t.desc+' '+t.tags.join(' ')).toLowerCase().includes(q)));
+  r.sort((a,b)=>s==='due'?(a.due||'9')<(b.due||'9')?-1:1:s==='prio'?rank[a.prio]-rank[b.prio]:b.at-a.at);
+  return r}
+function render(){
+  const list=visible(),today=day(0);
+  $('#board').innerHTML=COLS.map(c=>{
+    const items=list.filter(t=>t.col===c.id);
+    return `<section class="col" data-col="${c.id}" aria-label="${c.name}"><h2>${c.name}<span class="count">${items.length}</span></h2>`+
+    (items.map(t=>`<article class="card ${t.prio}" draggable="true" data-id="${t.id}"><h3>${esc(t.title)}</h3>${t.desc?`<p>${esc(t.desc)}</p>`:''}
+      <div class="meta"><span>${t.prio}</span>${t.due?`<span class="${t.due<today&&t.col!=='done'?'late':''}">${t.due<today&&t.col!=='done'?'Overdue ':'Due '}${t.due}</span>`:''}${t.tags.map(g=>`<span class="tag">${esc(g)}</span>`).join('')}
+      <span class="acts"><button data-a="edit" aria-label="Edit ${esc(t.title)}">Edit</button><button data-a="del" aria-label="Delete ${esc(t.title)}">Delete</button></span></div></article>`).join('')||'<div class="empty">No tasks here. Add one or drag a task in.</div>')+'</section>'}).join('');
+  const done=tasks.filter(t=>t.col==='done').length,tot=tasks.length,late=tasks.filter(t=>t.due&&t.due<today&&t.col!=='done').length;
+  $('#stats').innerHTML=[['Total',tot],['In progress',tasks.filter(t=>t.col==='doing').length],['Done',done],['Overdue',late]].map(a=>`<div class="stat"><b>${a[1]}</b><span>${a[0]}</span></div>`).join('');
+  $('#prog').style.width=(tot?Math.round(done/tot*100):0)+'%'}
+function openDlg(t){
+  editId=t?t.id:null;$('#dtitle').textContent=t?'Edit task':'New task';
+  $('#t').value=t?t.title:'';$('#d').value=t?t.desc:'';$('#p').value=t?t.prio:'medium';$('#due').value=t?t.due:'';$('#g').value=t?t.tags.join(', '):'';
+  $('#dlg').showModal();$('#t').focus()}
+$('#add').onclick=()=>openDlg();
+$('#cancel').onclick=()=>$('#dlg').close();
+$('#form').onsubmit=e=>{
+  const title=$('#t').value.trim();if(!title){e.preventDefault();return}
+  const data={title,desc:$('#d').value.trim(),prio:$('#p').value,due:$('#due').value,tags:$('#g').value.split(',').map(s=>s.trim()).filter(Boolean)};
+  if(editId){Object.assign(tasks.find(t=>t.id===editId),data)}else tasks.push({id:Date.now(),col:'todo',at:Date.now(),...data});
+  save();render()};
+$('#board').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const id=+b.closest('.card').dataset.id,t=tasks.find(x=>x.id===id);
+  if(b.dataset.a==='edit')openDlg(t);
+  else if(b.dataset.a==='del'&&b.dataset.sure){tasks=tasks.filter(x=>x.id!==id);save();render()}
+  else if(b.dataset.a==='del'){b.dataset.sure=1;b.textContent='Confirm delete';setTimeout(()=>{if(b.isConnected){delete b.dataset.sure;b.textContent='Delete'}},2500)}});
+let dragId=null;
+$('#board').addEventListener('dragstart',e=>{const c=e.target.closest('.card');if(!c)return;dragId=+c.dataset.id;c.classList.add('dragging');e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',dragId)});
+$('#board').addEventListener('dragend',()=>{document.querySelectorAll('.over,.dragging').forEach(x=>x.classList.remove('over','dragging'))});
+$('#board').addEventListener('dragover',e=>{const c=e.target.closest('.col');if(!c)return;e.preventDefault();document.querySelectorAll('.over').forEach(x=>x.classList.remove('over'));c.classList.add('over')});
+$('#board').addEventListener('drop',e=>{const c=e.target.closest('.col');if(!c||dragId==null)return;e.preventDefault();const t=tasks.find(x=>x.id===dragId);if(t){t.col=c.dataset.col;save();render()}dragId=null});
+['#search','#fprio','#sort'].forEach(s=>$(s).addEventListener('input',render));
+$('#reset').onclick=()=>{tasks=sample();save();render()};
+$('#theme').onclick=()=>{const r=document.documentElement,dark=getComputedStyle(r).colorScheme==='dark';r.setAttribute('data-theme',dark?'light':'dark')};
+load();render();
+})();
+</script>
+</body>
+</html>
