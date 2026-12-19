@@ -5,9 +5,9 @@ HTML & CSS: Semantic tags, Flexbox, CSS Grid, responsive media queries, and mobi
 
 Core JavaScript: ES6+ syntax, array methods (map, filter, reduce), DOM manipulation, events, localStorage, and async/await with fetch().
 
-Developer Workflow: Git commits/branches, GitHub repositories, browser DevTools (Network & Console tabs).
+Developer Workflow: Git commits/branches, GitHub repositories, browser DevTools (Network & Console tabs)
 
-Milestone Project: Build a responsive task manager or weather dashboard that fetches real API data and persists state locally.
+Milestone Project: Build a responsive task manager or weather dashboard that fetches real API data and persists state locally
 
 Phase 2: React & Frontend Architecture (Weeks 4–7)
 Learn component-based UI engineering before introducing server rendering.
