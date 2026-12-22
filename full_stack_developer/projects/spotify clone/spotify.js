@@ -1,5 +1,3 @@
-const audio = new Audio("songs/audio1.mp3");
-
 let song_Arr=[
     {title:"song1",cover:"/full_stack_developer/projects/spotify clone/20_Pastel_Haze.jpg",song:"songs/audio1.mp3",singer:"singer_1"},
     {title:"song2",cover:"/full_stack_developer/projects/spotify clone/09_Cyber_Dystopia.jpg",song:"songs/audio2.mp3",singer:"singer_2"},
@@ -39,11 +37,13 @@ song_Arr.forEach(function(item,index){
 
 const Audio_samp=new Audio();
 
+let curr_index=null;
+
 let select_song=function(index){
+    if(curr_index==index)return;
+    curr_index=index;
     let songs=song_Arr[index-1].song;
-    Audio_samp.pause();
     Audio_samp.src=songs; 
-    Audio_samp.play();
     curr_song_img.src=song_Arr[index+2].cover;
     cur_song_name.textContent=song_Arr[index+2].title;
     curr_singer.textContent=song_Arr[index+2].singer;
@@ -52,6 +52,16 @@ let select_song=function(index){
 let toggle_play_pause=function(index,nxt){
     ganja_lover_button[index].classList.add("ganja_lover_2");  
     ganja_lover_button[nxt].classList.remove("ganja_lover_2")
-}
+};
 
+let play_funct=function(){
+    song_play_status=1;
+    Audio_samp.play();
+};
 
+let pause_funct=function(){
+    song_play_status=0;
+    Audio_samp.pause();
+};
+
+let song_play_status;
