@@ -735,9 +735,10 @@ a{
 }
 
 #current_song_name_1 img{
-    width:50%;
-    height:90%;
-    margin:5px 0px 0px 0px;
+    width:56px;
+    height:56px;
+    margin:15px 0px 0px 0px;
+    border-radius:5px;
 }
 
 #current_song_name_2{
@@ -759,11 +760,24 @@ a{
     background-color:blue;
 }
 
+#play_next_previous img{
+    width:100%;
+    height:100%;
+}
+
 #spotify_advance_icons{
     width:30%;
     background-color:yellow;
     color:black;
+    display:flex;
+    justify-content:center;
 }
+
+#spotify_advance_icons img{
+    width:100%;
+    height:100%;
+}
+
 
 .current_song_class{
     font-weight:bold;
