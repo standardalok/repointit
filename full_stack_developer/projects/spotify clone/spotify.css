@@ -757,7 +757,7 @@ a{
 
 #play_next_previous{
     width:35%;
-    background-color:blue;
+    /* background-color:blue; */
 }
 
 #play_next_previous img{
@@ -787,4 +787,68 @@ a{
 
 .ganja_lover_2{
     visibility:hidden;
+}
+
+#futter_logos{
+    display:flex;
+    align-items:center;
+    justify-content:space-evenly;
+    /* background-color:red; */
+    margin:10px 0px 0px 0px;
+    
+}
+
+.logos_footer{
+    border-radius:50%;
+}
+
+.logos_footer button{
+    background-color:transparent;
+    color:transparent;
+    border-radius:50%;
+    border-color:transparent;
+    cursor:pointer;
+}
+
+/* #shuffle{
+    width:10px;
+    height:10px;
+} */
+
+#shuffle img{
+    width:100%;
+    height:100%;
+}
+
+#current_song_time{
+    width:15%;
+    margin:0px 10px 0px 0px;
+    /* background-color:greenyellow; */
+    display:flex;
+    /* color:black; */
+    justify-content:right;
+}
+
+#song_playing_status{
+    display:flex;
+    /* background-color:blue; */
+    align-items:center;
+    justify-content:center;
+}
+
+#song_playing_time{
+    width:70%;
+    /* background-color:red; */
+}
+
+#song_playing_time input{
+    width:100%;
+    color:green;
+    background-color:green;
+}
+
+#song_total_time{
+    width:15%;
+    margin:0px 0px 0px 10px
+    /* background-color:cyan; */
 }
