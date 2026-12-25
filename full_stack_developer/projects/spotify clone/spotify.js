@@ -26,6 +26,9 @@ let curr_song_img=document.querySelector("#current_song_name_1 img");
 let cur_song_name=document.querySelector("#Current_song_name_real");
 let curr_singer=document.querySelector("#Current_singer_name_real");
 let ganja_lover_button=document.querySelectorAll(".Daily_mix_content_image button")
+let song_dur_var=document.querySelector("#song_total_time");
+let song_time_exact=document.querySelector("#current_song_time");
+
 
 song_Arr.forEach(function(item,index){
     card_image[index].src=item.cover;
@@ -65,3 +68,25 @@ let pause_funct=function(){
 };
 
 let song_play_status;
+
+
+let song_dur_format=function(x){
+    let min=Math.floor(x/60);
+    let sec=Math.floor(x%60);
+    return `${min}:${sec}`;
+}
+
+
+
+let curr_song_time1=function(){
+    song_time_exact.textContent=song_dur_format(Audio_samp.currentTime);
+}
+
+setInterval(curr_song_time1,1);
+
+let song_duration=function(){
+    song_dur_var.textContent=song_dur_format(Audio_samp.duration);
+}
+
+Audio_samp.addEventListener("loadedmetadata",song_duration)
+

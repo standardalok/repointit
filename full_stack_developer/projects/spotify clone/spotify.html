@@ -181,8 +181,10 @@
                     <div class="Daily_mix_content" data-id="1">
                             <div class="Daily_mix_content_image">
                                 <image></image>
-                                <button class="ganja_lover" onclick=select_song(1),toggle_play_pause(0,1),play_funct()>▶</button>
-                                <button class="ganja_lover ganja_lover_2" onclick=toggle_play_pause(1,0),pause_funct()>||</button>
+                                <button class="ganja_lover" onclick=select_song(1),toggle_play_pause(0,1),play_funct(),song_duration();
+>▶</button>
+                                <button class="ganja_lover ganja_lover_2" onclick=toggle_play_pause(1,0),pause_funct(),song_duration();
+>||</button>
                             </div>
                             <div class="Daily_mix_content_message">Summer Breeze</div>
                     </div>
@@ -190,7 +192,7 @@
                             <div class="Daily_mix_content_image">
                                 <image></image>
                                 <button class="ganja_lover" onclick=select_song(2),toggle_play_pause(2,3),play_funct()>▶</button>
-                                <button class="ganja_lover ganja_lover_2" onclick=toggle_play_pause(3,2),play_funct()>||</button>
+                                <button class="ganja_lover ganja_lover_2" onclick=toggle_play_pause(3,2),pause_funct()>||</button>
                             </div>
                             <div class="Daily_mix_content_message">Starlight Odyssey</div>
                     </div>
@@ -283,7 +285,7 @@
                             <div class="Daily_mix_content_image">
                                 <image></image>
                                 <button class="ganja_lover" onclick=select_song(12),toggle_play_pause(22,23),play_funct()>▶</button>
-                                <button class="ganja_lover ganja_lover_2" onclick=toggle_play_pause(23,22),play_funct()>||</button>
+                                <button class="ganja_lover ganja_lover_2" onclick=toggle_play_pause(23,22),pause_funct()>||</button>
                             </div>
                             <div class="Daily_mix_content_message">14_Minimal_Beats</div>
                     </div>
@@ -375,7 +377,7 @@
                     </div>
                 </div>
                 <div id="play_next_previous">
-                    <div id ="futter_logos">
+                    <div class ="futter_logos">
                         <div id="shuffle" class="logos_footer"><button><img src="/full_stack_developer/projects/spotify clone/shuffle.svg"></button></div>
                         <div id="" class="logos_footer"><button><img src="/full_stack_developer/projects/spotify clone/previous.svg"></img></button></div>
                         <div id="" class="logos_footer"><button><img src="/full_stack_developer/projects/spotify clone/play.svg"></img></button></div>
@@ -384,12 +386,18 @@
                     </div>
                     <div id="song_playing_status">
                         <div id="current_song_time">1:20</div>
-                        <div id="song_playing_time"> <input type="range"></div>
+                        <div id="song_playing_time">   <input type="range" class="seek" min="0" max="100" value="0" step="0.1" aria-label="Seek"></div>
                         <div id="song_total_time">2:20</div>
                     </div>                    
                 </div>
-                <div id="spotify_advance_icons">
-                    <img src="/full_stack_developer/projects/spotify clone/audio player p2.png"></img>
+                <div class="futter_logos" id="footer_advance_2">
+                   <div class="logos_footer"><button title="Lyrics"><img src="/full_stack_developer/projects/spotify clone/lyrics.svg"></img></button></div>
+                   <div class="logos_footer"><button title="queue"><img src="/full_stack_developer/projects/spotify clone/queue.svg"></img></button></div>
+                   <div class="logos_footer"><button><img src="/full_stack_developer/projects/spotify clone/devices.svg"></img></button></div>
+                   <div class="logos_footer"><button><img src="/full_stack_developer/projects/spotify clone/volume.svg"></img></button></div>
+                   <div><input type="range" class="seek"></input></div>
+                   <div class="logos_footer"><button><img src="/full_stack_developer/projects/spotify clone/mini-player.svg"></img></button></div>
+                   <div class="logos_footer"><button><img src="/full_stack_developer/projects/spotify clone/fullscreen.svg"></img></button></div>
                 </div>
             </div>
         </div>
