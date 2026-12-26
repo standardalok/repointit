@@ -28,6 +28,7 @@ let curr_singer=document.querySelector("#Current_singer_name_real");
 let ganja_lover_button=document.querySelectorAll(".Daily_mix_content_image button")
 let song_dur_var=document.querySelector("#song_total_time");
 let song_time_exact=document.querySelector("#current_song_time");
+let song_playing_time=document.querySelector("#song_playing_time input");
 
 
 song_Arr.forEach(function(item,index){
@@ -60,6 +61,8 @@ let toggle_play_pause=function(index,nxt){
 let play_funct=function(){
     song_play_status=1;
     Audio_samp.play();
+    song_playing_time.value=0;
+    setInterval(curr_song_time1,1);
 };
 
 let pause_funct=function(){
@@ -73,7 +76,8 @@ let song_play_status;
 let song_dur_format=function(x){
     let min=Math.floor(x/60);
     let sec=Math.floor(x%60);
-    return `${min}:${sec}`;
+    let total_time=`${min}:${sec}`;
+    return total_time;
 }
 
 
@@ -82,11 +86,20 @@ let curr_song_time1=function(){
     song_time_exact.textContent=song_dur_format(Audio_samp.currentTime);
 }
 
-setInterval(curr_song_time1,1);
 
-let song_duration=function(){
+
+
+let meta_data_loader=function(){
     song_dur_var.textContent=song_dur_format(Audio_samp.duration);
+    song_playing_time.max=Math.round(Audio_samp.duration);
+
 }
 
-Audio_samp.addEventListener("loadedmetadata",song_duration)
+Audio_samp.addEventListener("loadedmetadata",meta_data_loader)
+
+let time_increasing=function(){
+    song_playing_time.value++;
+}
+
+setInterval(time_increasing,1000);
 
