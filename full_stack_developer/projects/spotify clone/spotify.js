@@ -61,7 +61,7 @@ let toggle_play_pause=function(index,nxt){
 let play_funct=function(){
     song_play_status=1;
     Audio_samp.play();
-    song_playing_time.value=0;
+    song_playing_time.value=Audio_samp.currentTime;
     setInterval(curr_song_time1,1);
 };
 
@@ -98,7 +98,7 @@ let meta_data_loader=function(){
 Audio_samp.addEventListener("loadedmetadata",meta_data_loader)
 
 let time_increasing=function(){
-    song_playing_time.value++;
+    song_playing_time.value=Audio_samp.currentTime;
 }
 
 setInterval(time_increasing,1000);
