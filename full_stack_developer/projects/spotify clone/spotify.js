@@ -72,6 +72,16 @@ let pause_funct=function(){
 
 let song_play_status;
 
+let pause_song=function(){
+    if (Audio_samp.paused)
+        {
+            Audio_samp.play();
+            song_play_status=1;
+        }
+    else 
+        Audio_samp.pause();
+        song_play_status=0;
+}
 
 let song_dur_format=function(x){
     let min=Math.floor(x/60);
