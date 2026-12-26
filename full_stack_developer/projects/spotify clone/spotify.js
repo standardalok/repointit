@@ -29,6 +29,7 @@ let ganja_lover_button=document.querySelectorAll(".Daily_mix_content_image butto
 let song_dur_var=document.querySelector("#song_total_time");
 let song_time_exact=document.querySelector("#current_song_time");
 let song_playing_time=document.querySelector("#song_playing_time input");
+let play_next_previous_p3=document.querySelector("#play_next_previous_p3 img");
 
 
 song_Arr.forEach(function(item,index){
@@ -90,11 +91,16 @@ let play_pause_button=function(){
     if(Audio_samp.paused){
         Audio_samp.play()
         song_play_status=1;
+        play_next_previous_p3.src="/full_stack_developer/projects/spotify clone/pause.svg";
     }
-    else
+    else{
         Audio_samp.pause()
         song_play_status=0;
-}
+        play_next_previous_p3.src="/full_stack_developer/projects/spotify clone/play.svg";
+        }
+    }
+
+
 
 
 let meta_data_loader=function(){
