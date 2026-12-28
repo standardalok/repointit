@@ -31,10 +31,11 @@ let song_time_exact=document.querySelector("#current_song_time");
 let song_playing_time=document.querySelector("#song_playing_time input");
 let play_next_previous_p3=document.querySelector("#play_next_previous_p3 img");
 let volume_slider_element=document.querySelector("#slider_of_volume input");
+let play_pause_button_id_experiment=document.querySelectorAll(".ex1 img");
 
-song_Arr.forEach(function(item,index){
-    card_image[index].src=item.cover;
-})
+for(let j=0;j<=32;j=j+2){
+    card_image[j].src=song_Arr[j/2].cover;
+}
 
 song_Arr.forEach(function(item,index){
     singer_name[index].textContent=item.title;
@@ -43,6 +44,9 @@ song_Arr.forEach(function(item,index){
 const Audio_samp=new Audio();
 
 let curr_index=null;
+let song_play_status=0;
+let selected_song;
+
 
 let select_song=function(index){
     if(curr_index==index)return;
@@ -52,6 +56,7 @@ let select_song=function(index){
     curr_song_img.src=song_Arr[index+2].cover;
     cur_song_name.textContent=song_Arr[index+2].title;
     curr_singer.textContent=song_Arr[index+2].singer;
+    selected_song=index;
 };
 
 let toggle_play_pause=function(index,nxt){
@@ -59,18 +64,28 @@ let toggle_play_pause=function(index,nxt){
     ganja_lover_button[nxt].classList.remove("ganja_lover_2")
 };
 
-let play_funct=function(){
-    song_play_status=1;
-    Audio_samp.play();
-    setInterval(curr_song_time1,1);
+let play_funct_pause_funct=function(){
+    if(song_play_status==0){
+        Audio_samp.play();
+        song_play_status=1;
+        play_pause_button_id_experiment[selected_song+2].src="/full_stack_developer/projects/spotify clone/transparent_pause.svg";
+        play_next_previous_p3.src="/full_stack_developer/projects/spotify clone/pause.svg";
+
+    }
+    else{
+        Audio_samp.pause();
+        song_play_status=0;
+        play_pause_button_id_experiment[selected_song+2].src="/full_stack_developer/projects/spotify clone/transparent_play.svg"; 
+        play_next_previous_p3.src="/full_stack_developer/projects/spotify clone/play.svg";
+    }
 };
 
-let pause_funct=function(){
-    song_play_status=0;
-    Audio_samp.pause();
-};
 
-let song_play_status;
+// let =function(){
+//     song_play_status=0;
+//     Audio_samp.pause();
+// };
+
 
 
 let song_dur_format=function(x){
@@ -85,6 +100,9 @@ let song_dur_format=function(x){
 let curr_song_time1=function(){
     song_time_exact.textContent=song_dur_format(Audio_samp.currentTime);
 }
+
+setInterval(curr_song_time1,1);
+
 
 let play_pause_button=function(){
     if(Audio_samp.paused){

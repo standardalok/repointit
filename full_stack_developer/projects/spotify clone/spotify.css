@@ -865,3 +865,8 @@ a{
     height:5px;
     border-radius:4px;
 }
+
+#ex1 img{
+    height:100%;
+    width:100%;
+}
