@@ -4,7 +4,7 @@ let song_Arr=[
     {title:"song3",cover:"/full_stack_developer/projects/spotify clone/12_Wildflower.jpg",song:"songs/audio3.mp3",singer:"singer_3"},
     {title:"song4",cover:"/full_stack_developer/projects/spotify clone/06_Summer_Breeze.jpg",song:"songs/audio4.mp3",singer:"singer_4"},
     {title:"song5",cover:"/full_stack_developer/projects/spotify clone/16_Dream_State.jpg",song:"songs/audio5.mp3",singer:"singer_5"},
-    {title:"song6",cover:"/full_stack_developer/projects/spotify clone/12_Wildflower.jpg",song:"songs/audio6.mp3",singer:"singer_6"},
+    {title:"song6",cover:"/full_stack_developer/projects/spotify clone/12_Wildflower.jpg",song:"songs/audio18.mp3",singer:"singer_6"},
     {title:"song7",cover:"/full_stack_developer/projects/spotify clone/02_Rainy_Window.jpg",song:"songs/audio7.mp3",singer:"singer_7"},
     {title:"song8",cover:"/full_stack_developer/projects/spotify clone/06_Summer_Breeze.jpg",song:"songs/audio8.mp3",singer:"singer_8"},
     {title:"song9",cover:"/full_stack_developer/projects/spotify clone/05_Starlight_Odyssey.jpg",song:"songs/audio9.mp3",singer:"singer_9"},
@@ -53,38 +53,34 @@ let select_song=function(index){
     curr_index=index;
     let songs=song_Arr[index-1].song;
     Audio_samp.src=songs; 
-    curr_song_img.src=song_Arr[index+2].cover;
-    cur_song_name.textContent=song_Arr[index+2].title;
-    curr_singer.textContent=song_Arr[index+2].singer;
+    curr_song_img.src=song_Arr[index-1].cover;
+    cur_song_name.textContent=song_Arr[index-1].title;
+    curr_singer.textContent=song_Arr[index-1].singer;
     selected_song=index;
 };
 
-let toggle_play_pause=function(index,nxt){
-    ganja_lover_button[index].classList.add("ganja_lover_2");  
-    ganja_lover_button[nxt].classList.remove("ganja_lover_2")
-};
 
 let play_funct_pause_funct=function(){
-    if(song_play_status==0){
+    if(Audio_samp.paused){
         Audio_samp.play();
         song_play_status=1;
-        play_pause_button_id_experiment[selected_song+2].src="/full_stack_developer/projects/spotify clone/transparent_pause.svg";
         play_next_previous_p3.src="/full_stack_developer/projects/spotify clone/pause.svg";
-
+        for(let o=0;o<17;o++){
+            if(o==(selected_song-1)){
+                play_pause_button_id_experiment[o].src="/full_stack_developer/projects/spotify clone/transparent_pause.svg";
+            }
+            else{
+                play_pause_button_id_experiment[o].src="/full_stack_developer/projects/spotify clone/transparent_play.svg";
+            }
+        }
     }
     else{
         Audio_samp.pause();
         song_play_status=0;
-        play_pause_button_id_experiment[selected_song+2].src="/full_stack_developer/projects/spotify clone/transparent_play.svg"; 
+        play_pause_button_id_experiment[selected_song-1].src="/full_stack_developer/projects/spotify clone/transparent_play.svg";
         play_next_previous_p3.src="/full_stack_developer/projects/spotify clone/play.svg";
     }
 };
-
-
-// let =function(){
-//     song_play_status=0;
-//     Audio_samp.pause();
-// };
 
 
 
@@ -101,7 +97,8 @@ let curr_song_time1=function(){
     song_time_exact.textContent=song_dur_format(Audio_samp.currentTime);
 }
 
-setInterval(curr_song_time1,1);
+Audio_samp.addEventListener("timeupdate",curr_song_time1);
+volume_slider_element.addEventListener("wheel",()=>{(volume_slider_element.value)++});
 
 
 let play_pause_button=function(){
@@ -117,9 +114,6 @@ let play_pause_button=function(){
         }
     }
 
-// play_pause_button();
-
-
 let meta_data_loader=function(){
     song_dur_var.textContent=song_dur_format(Audio_samp.duration);
     song_playing_time.max=Math.round(Audio_samp.duration);
@@ -127,11 +121,8 @@ let meta_data_loader=function(){
 
 Audio_samp.addEventListener("loadedmetadata",meta_data_loader)
 
-let time_increasing=function(){
-    song_playing_time.value=Audio_samp.currentTime;
-}
 
-setInterval(time_increasing,1000);
+
 
 let audio_mute=function(){
     Audio_samp.volume=0;
@@ -142,4 +133,15 @@ let volume_slider=function(){
     Audio_samp.volume=(volume_slider_element.value/100);
 }
 
-setInterval(volume_slider,1);
+volume_slider_element.addEventListener("input",volume_slider)
+
+let time_increasing=function(){
+    song_playing_time.value=Audio_samp.currentTime;
+}
+
+let getting_song_time=function(){
+    Audio_samp.currentTime=song_playing_time.value;
+}
+
+song_playing_time.addEventListener("input",getting_song_time);
+Audio_samp.addEventListener("timeupdate",time_increasing)
