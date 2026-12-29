@@ -143,5 +143,10 @@ let getting_song_time=function(){
     Audio_samp.currentTime=song_playing_time.value;
 }
 
+Audio_samp.addEventListener("ended",()=>{        
+    play_next_previous_p3.src="/full_stack_developer/projects/spotify clone/play.svg";
+    play_pause_button_id_experiment[selected_song-1].src="/full_stack_developer/projects/spotify clone/transparent_play.svg";
+})
+
 song_playing_time.addEventListener("input",getting_song_time);
 Audio_samp.addEventListener("timeupdate",time_increasing)
