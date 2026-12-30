@@ -399,11 +399,11 @@
                 </div>
                 <div id="play_next_previous">
                     <div class ="futter_logos">
-                        <div id="shuffle" class="logos_footer"><button><img src="/full_stack_developer/projects/spotify clone/shuffle.svg"></button></div>
-                        <div id="" class="logos_footer"><button><img src="/full_stack_developer/projects/spotify clone/previous.svg"></img></button></div>
+                        <div id="shuffle_icon" class="logos_footer"><button onclick="shuffle_change()"><img src="/full_stack_developer/projects/spotify clone/shuffle.svg"></button></div>
+                        <div id="previous" class="logos_footer"><button onclick="previous_song_function()"><img src="/full_stack_developer/projects/spotify clone/previous.svg"></img></button></div>
                         <div id="play_next_previous_p3" class="logos_footer"><button onclick="play_funct_pause_funct()"><img src="/full_stack_developer/projects/spotify clone/play.svg"></img></button></div>
-                        <div id="" class="logos_footer"><button><img src="/full_stack_developer/projects/spotify clone/next.svg"></img></button></div>
-                        <div id="" class="logos_footer"><button><img src="/full_stack_developer/projects/spotify clone/repeat.svg"></img></button></div>
+                        <div id="" class="logos_footer"><button onclick="next_song_function()"><img src="/full_stack_developer/projects/spotify clone/next.svg"></img></button></div>
+                        <div id="repeat_icon" class="logos_footer"><button onclick="repeat_change()"><img src="/full_stack_developer/projects/spotify clone/repeat.svg"></img></button></div>
                     </div>
                     <div id="song_playing_status">
                         <div id="current_song_time">00:00</div>
@@ -415,7 +415,7 @@
                    <div class="logos_footer"><button title="Lyrics"><img src="/full_stack_developer/projects/spotify clone/lyrics.svg"></img></button></div>
                    <div class="logos_footer"><button title="queue"><img src="/full_stack_developer/projects/spotify clone/queue.svg"></img></button></div>
                    <div class="logos_footer"><button><img src="/full_stack_developer/projects/spotify clone/devices.svg"></img></button></div>
-                   <div class="logos_footer"><button onclick="audio_mute()"><img src="/full_stack_developer/projects/spotify clone/volume.svg"></img></button></div>
+                   <div class="logos_footer" id="volume_icon"><button onclick="audio_mute()"><img src="/full_stack_developer/projects/spotify clone/volume_50.svg"></img></button></div>
                    <div id="slider_of_volume"><input type="range" class="seek" value="50" min="0" max="100"></input></div>
                    <div class="logos_footer"><button><img src="/full_stack_developer/projects/spotify clone/mini-player.svg"></img></button></div>
                    <div class="logos_footer"><button><img src="/full_stack_developer/projects/spotify clone/fullscreen.svg"></img></button></div>
